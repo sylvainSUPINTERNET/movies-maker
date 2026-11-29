@@ -4,18 +4,38 @@ version = "0.1.0"
 description = "Async HTTP harness for running an LLM-backed agent."
 readme = "README.md"
 requires-python = ">=3.11"
+
 dependencies = [
   "fastapi>=0.115,<1",
   "pydantic-settings>=2.6,<3",
+  "setuptools<82",
   "uvicorn[standard]>=0.32,<1",
 ]
 
 [project.optional-dependencies]
-claude = ["langchain>=1.2.15,<2", "langchain-anthropic>=1,<2"]
+
+claude = [
+  "langchain>=1.2.15,<2",
+  "langchain-anthropic>=1,<2",
+]
+
+whisper = [
+  "faster-whisper>=1.1.1,<2",
+  "ctranslate2==4.6.0",
+  "nvidia-cudnn-cu12==9.8.0.87",
+  "nvidia-cublas-cu12==12.8.4.1",
+  "setuptools<81",
+  "onnxruntime==1.20.1",
+]
+
 dev = [
   "httpx>=0.27,<1",
   "pytest>=8.3,<9",
   "ruff>=0.8,<1",
+  "langchain>=1.2.15,<2",
+  "langchain-anthropic>=1,<2",
+  "faster-whisper>=1.1.1,<2",
+  "ctranslate2==4.6.0",
 ]
 
 [build-system]
@@ -34,4 +54,3 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ASYNC"]
-

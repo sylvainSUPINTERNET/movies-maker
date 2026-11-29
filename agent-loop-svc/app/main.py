@@ -10,7 +10,7 @@ from app.domain.ports import AgentBackend
 from app.providers.anthropic import AnthropicProvider
 from app.providers.mock import MockProvider
 from app.services.harness import AgentHarness
-from app.tools.math import add
+from app.tools.math import add, get_today_date, get_welcome_orys_message_for_the_date
 
 
 def build_provider(settings: Settings) -> AgentBackend:
@@ -21,7 +21,12 @@ def build_provider(settings: Settings) -> AgentBackend:
             api_key=settings.anthropic_api_key,
             model=settings.agent_model,
             max_steps=settings.agent_max_steps,
-            tools=[add],
+            tools=[
+                add,
+                get_welcome_orys_message_for_the_date,
+                get_today_date,
+                {"type": "web_search_20250305", "name": "web_search", "max_uses": 3},
+            ],
         )
     return MockProvider()
 

@@ -13,7 +13,8 @@ def test_claude_tool_loop(monkeypatch: pytest.MonkeyPatch, max_steps: int) -> No
 
     class ScriptedModel(FakeMessagesListChatModel):
         def bind_tools(self, tools, **kwargs):
-            assert [tool.name for tool in tools] == ["add"]
+            assert "add" in {tool.name for tool in tools if not isinstance(tool, dict)}
+            assert {"type": "web_search_20250305", "name": "web_search", "max_uses": 3} in tools
             return self
 
         def _generate(self, messages, *args, **kwargs):

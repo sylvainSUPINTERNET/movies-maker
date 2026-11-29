@@ -16,7 +16,7 @@ class AnthropicProvider:
         api_key: str,
         model: str,
         max_steps: int,
-        tools: Sequence["BaseTool | Callable[..., Any]"] = (),
+        tools: Sequence["BaseTool | Callable[..., Any] | dict[str, Any]"] = (),
     ) -> None:
         try:
             from langchain.agents import create_agent

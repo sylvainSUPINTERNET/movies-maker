@@ -66,6 +66,10 @@ With Claude enabled, send this JSON to `POST /v1/runs` to try it out:
 {"prompt": "Use the add tool to calculate 2 + 3."}
 ```
 
+Claude can also use Anthropic's native `web_search` tool. Anthropic executes
+the searches and limits them to three per turn. To try it, ask Claude to
+search the web for recent information.
+
 `APP_AGENT_MAX_STEPS` limits model calls per Claude run. A run that needs
 another call after reaching the limit returns `status: "failed"`.
 
