@@ -1,0 +1,107 @@
+[
+ {
+  "word": "La",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "word": "dette",
+  "start": 0.2,
+  "end": 0.32
+ },
+ {
+  "word": "française",
+  "start": 0.4,
+  "end": 0.88
+ },
+ {
+  "word": "dépasse",
+  "start": 0.96,
+  "end": 1.36
+ },
+ {
+  "word": "cent",
+  "start": 1.44,
+  "end": 1.52
+ },
+ {
+  "word": "dix-neuf",
+  "start": 1.6,
+  "end": 1.92
+ },
+ {
+  "word": "pour",
+  "start": 2.0,
+  "end": 2.08
+ },
+ {
+  "word": "cent",
+  "start": 2.16,
+  "end": 2.24
+ },
+ {
+  "word": "du",
+  "start": 2.32,
+  "end": 2.48
+ },
+ {
+  "word": "PIB.",
+  "start": 2.56,
+  "end": 3.36
+ },
+ {
+  "word": "Et",
+  "start": 3.4,
+  "end": 3.44
+ },
+ {
+  "word": "le",
+  "start": 3.48,
+  "end": 3.52
+ },
+ {
+  "word": "budget",
+  "start": 3.6,
+  "end": 3.84
+ },
+ {
+  "word": "deux",
+  "start": 3.92,
+  "end": 3.973
+ },
+ {
+  "word": "mille",
+  "start": 4.0,
+  "end": 4.08
+ },
+ {
+  "word": "vingt-sept",
+  "start": 4.16,
+  "end": 4.6
+ },
+ {
+  "word": "vient",
+  "start": 4.72,
+  "end": 4.88
+ },
+ {
+  "word": "d'être",
+  "start": 4.92,
+  "end": 5.2
+ },
+ {
+  "word": "rejeté",
+  "start": 5.28,
+  "end": 5.64
+ },
+ {
+  "word": "à",
+  "start": 5.68,
+  "end": 5.72
+ },
+ {
+  "word": "l'Assemblée.",
+  "start": 5.76,
+  "end": 6.48
+ }
+]

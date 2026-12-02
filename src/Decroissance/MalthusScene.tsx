@@ -1,12 +1,19 @@
 import {
   AbsoluteFill,
-  Interactive,
   interpolate,
   spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { clamp, COL, Critter, fontFamily, GROUND, rise, titleStyle, useSceneFade } from "../Clientelisme/kit";
+import {
+  clamp,
+  COL,
+  Critter,
+  fontFamily,
+  GROUND,
+  useSceneFade,
+} from "../Clientelisme/kit";
+import { Title, useVertical } from "../shared/vertical";
 import { CROSS_T, foodF, GrowthChart, toXY } from "./props";
 
 // Synced to voix-02-maltus.mp3: "La population" 3.42s → f103, "nourriture" 7.34s → f220
@@ -17,6 +24,7 @@ const CROSS_FRAME = R0 + (R1 - R0) * CROSS_T;
 
 export const MalthusScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const vertical = useVertical();
   const { fps } = useVideoConfig();
   const fade = useSceneFade(DUR);
 
@@ -24,7 +32,11 @@ export const MalthusScene: React.FC = () => {
   const reveal = interpolate(frame, [R0, R1], [0, 1], clamp);
 
   const cross = toXY(CROSS_T, foodF(CROSS_T, 0));
-  const alarm = spring({ frame: frame - CROSS_FRAME, fps, config: { damping: 8 } });
+  const alarm = spring({
+    frame: frame - CROSS_FRAME,
+    fps,
+    config: { damping: 8 },
+  });
   const pulse = 1 + Math.sin(frame / 4) * 0.06;
 
   const l1 = spring({ frame: frame - 6, fps, config: { damping: 14 } });
@@ -36,7 +48,12 @@ export const MalthusScene: React.FC = () => {
 
         {frame >= CROSS_FRAME && (
           <g transform={`translate(${cross.x} ${cross.y})`}>
-            <circle r={46 * alarm * pulse} fill="none" stroke={COL.orange} strokeWidth={8} />
+            <circle
+              r={46 * alarm * pulse}
+              fill="none"
+              stroke={COL.orange}
+              strokeWidth={8}
+            />
             <circle r={78 * alarm} fill={COL.orange} opacity={0.15} />
             <text
               x={0}
@@ -52,24 +69,24 @@ export const MalthusScene: React.FC = () => {
           </g>
         )}
 
-        <Critter
-          x={1770}
-          y={GROUND}
-          t={frame}
-          color={COL.boxLight}
-          s={0.85}
-          tie
-          pop={spring({ frame: frame - 10, fps, config: { damping: 10 } })}
-          look={-6}
-          mouth={frame > CROSS_FRAME ? "o" : "smile"}
-        />
+        {!vertical && (
+          <Critter
+            x={1770}
+            y={GROUND}
+            t={frame}
+            color={COL.boxLight}
+            s={0.85}
+            tie
+            pop={spring({ frame: frame - 10, fps, config: { damping: 10 } })}
+            look={-6}
+            mouth={frame > CROSS_FRAME ? "o" : "smile"}
+          />
+        )}
       </svg>
 
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 60, gap: 6 }}>
-        <Interactive.Div name="Titre" style={{ ...titleStyle, fontSize: 104, ...rise(l1) }}>
-          1798 : la <span style={{ color: COL.orange }}>famine</span> annoncée
-        </Interactive.Div>
-      </AbsoluteFill>
+      <Title p={l1} size={104}>
+        1798 : la <span style={{ color: COL.orange }}>famine</span> annoncée
+      </Title>
     </AbsoluteFill>
   );
 };

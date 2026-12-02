@@ -14,3 +14,5 @@ tt.py
 ttt.py
 audio/**
 models/**
+client_secret*.json
+youtube_token.json

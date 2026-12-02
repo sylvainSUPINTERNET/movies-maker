@@ -1,12 +1,20 @@
 import {
   AbsoluteFill,
-  Interactive,
   interpolate,
   spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { arc, clamp, COL, Critter, fontFamily, GROUND, rise, titleStyle, useSceneFade } from "../Clientelisme/kit";
+import {
+  arc,
+  clamp,
+  COL,
+  Critter,
+  fontFamily,
+  GROUND,
+  useSceneFade,
+} from "../Clientelisme/kit";
+import { Title } from "../shared/vertical";
 import { COIN_H, CoinStack, FlatCoin } from "./props";
 
 const DUR = 210;
@@ -115,7 +123,14 @@ export const AmbitionScene: React.FC = () => {
         {EARN.map((d, i) => {
           const t = interpolate(frame, [d, d + EARN_FLIGHT], [0, 1], clamp);
           if (t <= 0 || t >= 1) return null;
-          const p = arc(t, WORKER_X + 60, GROUND - 170, WORKER_STACK, GROUND - i * COIN_H, 120);
+          const p = arc(
+            t,
+            WORKER_X + 60,
+            GROUND - 170,
+            WORKER_STACK,
+            GROUND - i * COIN_H,
+            120,
+          );
           return <FlatCoin key={`e${i}`} x={p.x} y={p.y} s={0.9} />;
         })}
 
@@ -143,17 +158,19 @@ export const AmbitionScene: React.FC = () => {
           fontFamily={fontFamily}
           fontWeight={800}
           fill={COL.gold}
-          opacity={spring({ frame: frame - EQUAL_AT, fps, config: { damping: 10 } })}
+          opacity={spring({
+            frame: frame - EQUAL_AT,
+            fps,
+            config: { damping: 10 },
+          })}
         >
           =
         </text>
       </svg>
 
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 70, gap: 8 }}>
-        <Interactive.Div name="Titre" style={{ ...titleStyle, fontSize: 110, ...rise(l1) }}>
-          À quoi bon <span style={{ color: COL.gold }}>bosser</span> ?
-        </Interactive.Div>
-      </AbsoluteFill>
+      <Title p={l1} size={110}>
+        À quoi bon <span style={{ color: COL.gold }}>bosser</span> ?
+      </Title>
     </AbsoluteFill>
   );
 };

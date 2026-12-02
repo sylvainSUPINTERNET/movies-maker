@@ -1,0 +1,102 @@
+[
+ {
+  "word": "Le",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "word": "problème,",
+  "start": 0.24,
+  "end": 0.8
+ },
+ {
+  "word": "c'est",
+  "start": 0.827,
+  "end": 0.88
+ },
+ {
+  "word": "que",
+  "start": 0.96,
+  "end": 1.12
+ },
+ {
+  "word": "personne",
+  "start": 1.2,
+  "end": 1.6
+ },
+ {
+  "word": "ne",
+  "start": 1.68,
+  "end": 1.76
+ },
+ {
+  "word": "sait",
+  "start": 1.84,
+  "end": 1.92
+ },
+ {
+  "word": "ce",
+  "start": 1.96,
+  "end": 2.0
+ },
+ {
+  "word": "qui",
+  "start": 2.04,
+  "end": 2.08
+ },
+ {
+  "word": "vient",
+  "start": 2.16,
+  "end": 2.32
+ },
+ {
+  "word": "après.",
+  "start": 2.48,
+  "end": 2.72
+ },
+ {
+  "word": "Inflation,",
+  "start": 3.04,
+  "end": 3.84
+ },
+ {
+  "word": "déflation,",
+  "start": 3.92,
+  "end": 4.72
+ },
+ {
+  "word": "reprise",
+  "start": 4.8,
+  "end": 5.28
+ },
+ {
+  "word": "?",
+  "start": 5.68,
+  "end": 5.707
+ },
+ {
+  "word": "Même",
+  "start": 5.733,
+  "end": 5.84
+ },
+ {
+  "word": "les",
+  "start": 5.92,
+  "end": 6.0
+ },
+ {
+  "word": "experts",
+  "start": 6.12,
+  "end": 6.4
+ },
+ {
+  "word": "se",
+  "start": 6.48,
+  "end": 6.56
+ },
+ {
+  "word": "trompent.",
+  "start": 6.613,
+  "end": 7.12
+ }
+]

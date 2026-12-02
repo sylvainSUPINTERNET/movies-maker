@@ -1,0 +1,107 @@
+[
+ {
+  "word": "Résultat",
+  "start": 0.0,
+  "end": 0.56
+ },
+ {
+  "word": ":",
+  "start": 0.96,
+  "end": 0.987
+ },
+ {
+  "word": "près",
+  "start": 1.013,
+  "end": 1.12
+ },
+ {
+  "word": "de",
+  "start": 1.2,
+  "end": 1.36
+ },
+ {
+  "word": "soixante",
+  "start": 1.4,
+  "end": 1.84
+ },
+ {
+  "word": "milliards",
+  "start": 1.92,
+  "end": 2.24
+ },
+ {
+  "word": "par",
+  "start": 2.32,
+  "end": 2.48
+ },
+ {
+  "word": "an",
+  "start": 2.56,
+  "end": 2.64
+ },
+ {
+  "word": "partent",
+  "start": 2.72,
+  "end": 3.12
+ },
+ {
+  "word": "rien",
+  "start": 3.24,
+  "end": 3.36
+ },
+ {
+  "word": "qu'en",
+  "start": 3.4,
+  "end": 3.52
+ },
+ {
+  "word": "intérêts.",
+  "start": 3.6,
+  "end": 4.08
+ },
+ {
+  "word": "De",
+  "start": 4.48,
+  "end": 4.56
+ },
+ {
+  "word": "l'argent",
+  "start": 4.587,
+  "end": 4.88
+ },
+ {
+  "word": "qui",
+  "start": 4.96,
+  "end": 5.04
+ },
+ {
+  "word": "ne",
+  "start": 5.08,
+  "end": 5.12
+ },
+ {
+  "word": "finance",
+  "start": 5.2,
+  "end": 5.6
+ },
+ {
+  "word": "ni",
+  "start": 5.68,
+  "end": 5.76
+ },
+ {
+  "word": "écoles,",
+  "start": 5.84,
+  "end": 6.48
+ },
+ {
+  "word": "ni",
+  "start": 6.56,
+  "end": 6.64
+ },
+ {
+  "word": "hôpitaux.",
+  "start": 6.68,
+  "end": 7.36
+ }
+]

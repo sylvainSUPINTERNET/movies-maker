@@ -1,12 +1,12 @@
 import {
   AbsoluteFill,
-  Interactive,
   interpolate,
   spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { clamp, COL, Critter, GROUND, rise, titleStyle, useSceneFade } from "../Clientelisme/kit";
+import { clamp, COL, Critter, GROUND, useSceneFade } from "../Clientelisme/kit";
+import { Title, useSqueeze, useVertical } from "../shared/vertical";
 import { Pie } from "./props";
 
 // Timings synced to voix-01-accroche.mp3 (word timestamps, 30 fps):
@@ -31,12 +31,14 @@ const GUESTS = [
 
 export const HookScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const sq = useSqueeze();
+  const pieScale = useVertical() ? 0.72 : 1;
   const { fps } = useVideoConfig();
   const fade = useSceneFade(DUR);
 
   const pieIn = spring({ frame, fps, config: { damping: 12 } });
   const shrink = interpolate(frame, SHRINK, [1, 0.62], clamp);
-  const r = 230 * pieIn * shrink;
+  const r = 230 * pieScale * pieIn * shrink;
   const guests = GUESTS.filter((g) => frame >= g.d).length;
 
   const l1 = spring({ frame: frame - 6, fps, config: { damping: 14 } });
@@ -44,16 +46,25 @@ export const HookScene: React.FC = () => {
   return (
     <AbsoluteFill style={{ opacity: fade }}>
       <svg width={1920} height={1080}>
-        <Pie x={PIE_X} y={PIE_Y} r={Math.max(1, r)} slices={Math.max(2, guests)} />
+        <Pie
+          x={PIE_X}
+          y={PIE_Y}
+          r={Math.max(1, r)}
+          slices={Math.max(2, guests)}
+        />
 
         {GUESTS.map((g, i) => {
-          const pop = spring({ frame: frame - g.d, fps, config: { damping: 10 } });
+          const pop = spring({
+            frame: frame - g.d,
+            fps,
+            config: { damping: 10 },
+          });
           if (frame < g.d) return null;
           const worried = frame > WORRIED_AT;
           return (
             <Critter
               key={i}
-              x={g.x}
+              x={sq(g.x)}
               y={GROUND}
               t={frame + i * 9}
               color={g.color}
@@ -66,11 +77,9 @@ export const HookScene: React.FC = () => {
         })}
       </svg>
 
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 70, gap: 6 }}>
-        <Interactive.Div name="Titre" style={{ ...titleStyle, fontSize: 120, ...rise(l1) }}>
-          <span style={{ color: COL.gold }}>La décroissance</span> ?
-        </Interactive.Div>
-      </AbsoluteFill>
+      <Title p={l1} size={120}>
+        <span style={{ color: COL.gold }}>La décroissance</span> ?
+      </Title>
     </AbsoluteFill>
   );
 };

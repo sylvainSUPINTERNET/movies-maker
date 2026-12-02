@@ -1,0 +1,127 @@
+[
+ {
+  "word": "Croissance",
+  "start": 0.0,
+  "end": 0.64
+ },
+ {
+  "word": ":",
+  "start": 0.88,
+  "end": 0.933
+ },
+ {
+  "word": "les",
+  "start": 0.987,
+  "end": 1.04
+ },
+ {
+  "word": "actions",
+  "start": 1.12,
+  "end": 1.44
+ },
+ {
+  "word": "montent.",
+  "start": 1.56,
+  "end": 2.16
+ },
+ {
+  "word": "Inflation",
+  "start": 2.24,
+  "end": 2.8
+ },
+ {
+  "word": ":",
+  "start": 3.12,
+  "end": 3.16
+ },
+ {
+  "word": "l'or",
+  "start": 3.2,
+  "end": 3.44
+ },
+ {
+  "word": "protège.",
+  "start": 3.52,
+  "end": 4.48
+ },
+ {
+  "word": "Déflation",
+  "start": 4.56,
+  "end": 5.12
+ },
+ {
+  "word": ":",
+  "start": 5.44,
+  "end": 5.493
+ },
+ {
+  "word": "les",
+  "start": 5.547,
+  "end": 5.6
+ },
+ {
+  "word": "obligations.",
+  "start": 5.68,
+  "end": 6.64
+ },
+ {
+  "word": "Récession",
+  "start": 6.72,
+  "end": 7.2
+ },
+ {
+  "word": ":",
+  "start": 7.52,
+  "end": 7.547
+ },
+ {
+  "word": "le",
+  "start": 7.573,
+  "end": 7.6
+ },
+ {
+  "word": "cash.",
+  "start": 7.76,
+  "end": 8.48
+ },
+ {
+  "word": "Il",
+  "start": 8.52,
+  "end": 8.56
+ },
+ {
+  "word": "y",
+  "start": 8.64,
+  "end": 8.693
+ },
+ {
+  "word": "a",
+  "start": 8.747,
+  "end": 8.8
+ },
+ {
+  "word": "toujours",
+  "start": 8.84,
+  "end": 9.12
+ },
+ {
+  "word": "une",
+  "start": 9.2,
+  "end": 9.28
+ },
+ {
+  "word": "part",
+  "start": 9.36,
+  "end": 9.52
+ },
+ {
+  "word": "qui",
+  "start": 9.6,
+  "end": 9.68
+ },
+ {
+  "word": "tient.",
+  "start": 9.76,
+  "end": 10.24
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "word": "C'est",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "word": "officiel",
+  "start": 0.24,
+  "end": 0.8
+ },
+ {
+  "word": ":",
+  "start": 1.12,
+  "end": 1.147
+ },
+ {
+  "word": "la",
+  "start": 1.173,
+  "end": 1.2
+ },
+ {
+  "word": "France",
+  "start": 1.36,
+  "end": 1.68
+ },
+ {
+  "word": "est",
+  "start": 1.76,
+  "end": 1.84
+ },
+ {
+  "word": "entrée",
+  "start": 2.0,
+  "end": 2.16
+ },
+ {
+  "word": "en",
+  "start": 2.2,
+  "end": 2.24
+ },
+ {
+  "word": "récession.",
+  "start": 2.32,
+  "end": 3.2
+ },
+ {
+  "word": "Deux",
+  "start": 3.28,
+  "end": 3.36
+ },
+ {
+  "word": "trimestres",
+  "start": 3.44,
+  "end": 3.92
+ },
+ {
+  "word": "de",
+  "start": 3.96,
+  "end": 4.0
+ },
+ {
+  "word": "recul,",
+  "start": 4.12,
+  "end": 4.64
+ },
+ {
+  "word": "coup",
+  "start": 4.68,
+  "end": 4.8
+ },
+ {
+  "word": "sur",
+  "start": 4.88,
+  "end": 5.04
+ },
+ {
+  "word": "coup.",
+  "start": 5.12,
+  "end": 5.6
+ }
+]

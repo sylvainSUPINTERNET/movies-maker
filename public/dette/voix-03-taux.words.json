@@ -1,0 +1,107 @@
+[
+ {
+  "word": "Les",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "word": "taux",
+  "start": 0.2,
+  "end": 0.32
+ },
+ {
+  "word": "français",
+  "start": 0.36,
+  "end": 0.8
+ },
+ {
+  "word": "frôlent",
+  "start": 0.88,
+  "end": 1.2
+ },
+ {
+  "word": "cinq",
+  "start": 1.28,
+  "end": 1.44
+ },
+ {
+  "word": "pour",
+  "start": 1.52,
+  "end": 1.68
+ },
+ {
+  "word": "cent,",
+  "start": 1.76,
+  "end": 2.16
+ },
+ {
+  "word": "du",
+  "start": 2.24,
+  "end": 2.32
+ },
+ {
+  "word": "jamais",
+  "start": 2.4,
+  "end": 2.72
+ },
+ {
+  "word": "vu",
+  "start": 2.8,
+  "end": 2.96
+ },
+ {
+  "word": "depuis",
+  "start": 3.04,
+  "end": 3.2
+ },
+ {
+  "word": "deux",
+  "start": 3.28,
+  "end": 3.4
+ },
+ {
+  "word": "mille",
+  "start": 3.44,
+  "end": 3.52
+ },
+ {
+  "word": "deux.",
+  "start": 3.6,
+  "end": 4.16
+ },
+ {
+  "word": "Et",
+  "start": 4.2,
+  "end": 4.24
+ },
+ {
+  "word": "la",
+  "start": 4.28,
+  "end": 4.32
+ },
+ {
+  "word": "croissance,",
+  "start": 4.4,
+  "end": 5.12
+ },
+ {
+  "word": "elle,",
+  "start": 5.24,
+  "end": 5.6
+ },
+ {
+  "word": "est",
+  "start": 5.68,
+  "end": 5.76
+ },
+ {
+  "word": "à",
+  "start": 5.8,
+  "end": 5.84
+ },
+ {
+  "word": "l'arrêt.",
+  "start": 5.88,
+  "end": 6.48
+ }
+]
