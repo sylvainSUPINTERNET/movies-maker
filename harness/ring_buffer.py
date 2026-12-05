@@ -19,10 +19,12 @@ if buf:
     buf[2:4] = write.to_bytes(2, byteorder="little") # write
 
 agent1 = {
+    "threadId": 1,
     "message": "hello from agent1"
 }
 
 agent2 = {
+    "threadId": 2,
     "message": "hello from agent2"
 }
 
@@ -53,7 +55,7 @@ while queue:
 # should be done on TUI side ( in // )
 
 shm = SharedMemory(
-    name="my_shared_buffer",
+    name="orchestrator_shared_buffer",
     create=False
 )
 
@@ -62,4 +64,15 @@ if buf:
     read = int.from_bytes(buf[0:2], "little")
     write = int.from_bytes(buf[2:4], "little")
 
-    data = buf[4 + read:4 + write]
+    if read != write:
+        if read < write:
+            data = bytes(buf[4 + read : 4 + write])
+        else:
+            data = bytes(buf[4 + read :]) + bytes(buf[4 : 4 + write])
+
+        unpacker = msgpack.Unpacker(raw=False)
+        unpacker.feed(data)
+        for message in unpacker:
+            print(message)
+
+        buf[0:2] = write.to_bytes(2, "little")
