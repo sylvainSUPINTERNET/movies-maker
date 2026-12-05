@@ -1,0 +1,65 @@
+from multiprocessing.shared_memory import SharedMemory
+import msgpack
+from collections import deque
+
+shm_size = 1024
+shm_a  = SharedMemory(
+    name="orchestrator_shared_buffer",
+    create=True,
+    size=shm_size
+)
+buf = shm_a.buf
+
+read = 0
+write = 0
+
+# Initialize read and write pointers in the shared memory buffer
+if buf:
+    buf[0:2] = read.to_bytes(2, byteorder="little") # read
+    buf[2:4] = write.to_bytes(2, byteorder="little") # write
+
+agent1 = {
+    "message": "hello from agent1"
+}
+
+agent2 = {
+    "message": "hello from agent2"
+}
+
+queue = deque()
+queue.append(agent1)
+queue.append(agent2)
+
+while queue:
+    data = msgpack.packb(queue[0])
+
+    if data and len(data) > shm_size - 4 - write:
+        print("Not enough space in shared memory buffer, cannot write data")
+        break
+
+    try:
+        if data and buf:
+            data_len = len(data)
+            start = 4 + write
+            buf[start:start + data_len] = data
+            write += data_len
+            buf[2:4] = write.to_bytes(2, "little")
+            queue.popleft()
+    except Exception as e:
+        print(f"Error writing to shared memory: {e}")
+
+
+
+# should be done on TUI side ( in // )
+
+shm = SharedMemory(
+    name="my_shared_buffer",
+    create=False
+)
+
+buf = shm.buf
+if buf:
+    read = int.from_bytes(buf[0:2], "little")
+    write = int.from_bytes(buf[2:4], "little")
+
+    data = buf[4 + read:4 + write]
