@@ -32,23 +32,43 @@ queue = deque()
 queue.append(agent1)
 queue.append(agent2)
 
+max_capacity = shm_size - 4
 while queue:
     data = msgpack.packb(queue[0])
 
-    if data and len(data) > shm_size - 4 - write:
-        print("Not enough space in shared memory buffer, cannot write data")
-        break
+    if buf:
+        read = int.from_bytes(buf[0:2], "little")
 
-    try:
-        if data and buf:
-            data_len = len(data)
-            start = 4 + write
-            buf[start:start + data_len] = data
-            write += data_len
-            buf[2:4] = write.to_bytes(2, "little")
-            queue.popleft()
-    except Exception as e:
-        print(f"Error writing to shared memory: {e}")
+        free = (read - write - 1) % max_capacity
+
+        if data and len(data) > free:
+            print("Not enough space in shared memory buffer")
+            break
+
+        try:
+            if data and buf:
+                data_len = len(data)
+                start = 4 + write
+
+                remaining = max_capacity - write
+
+                if data_len <= remaining:
+                    buf[start:start + data_len] = data
+                else:
+                    # Écrire ce qui rentre à la fin
+                    buf[start:shm_size] = data[:remaining]
+
+                    # Écrire le reste au début
+                    buf[4:4 + data_len - remaining] = data[remaining:]
+
+                write = (write + data_len) % max_capacity
+
+                buf[2:4] = write.to_bytes(2, "little")
+                queue.popleft()
+
+        except Exception as e:
+            print(f"Error writing to shared memory: {e}")
+            break
 
 
 
