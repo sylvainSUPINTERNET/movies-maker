@@ -3,7 +3,7 @@ import os
 from langchain_anthropic import ChatAnthropic
 
 _ALLOWED_LLM_PROVIDERS = {
-    "anthropic": ["claude-opus-5-5"]
+    "anthropic": ["claude-opus-5", "claude-opus-5-5"]
 }
 
 def is_valid_model_selected(provider, model_name):
@@ -24,7 +24,7 @@ class ModelManager:
         match self.provider:
             case "anthropic":
                 return  ChatAnthropic(
-                    model_name="claude-opus-5",
+                    model_name=self.model,
                     # max_tokens=16384,
                     timeout=300,
                     max_retries=3
