@@ -27,14 +27,16 @@ is_valid_model_selected(
 
 async def zmq_listener(socket_producer, socket_consumer):
     while True:
-        payload = await socket_consumer.recv_multipart()
+        thread_id, payload = await socket_consumer.recv_multipart()
+
         event = msgpack.unpackb(payload, raw=False)
+
         match event["type"]:
             case "chunk":
                 logger.debug("Received chunk: %s", event["content"])
+
             case _:
                 logger.warning("Unknown event type: %s", event["type"])
-
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -85,21 +87,16 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 
-@app.get("/")
-async def test(request: Request):
-    socket = getattr(request.app.state, SOCKET_PRODUCER, None)
+@app.get("/test/{agent_id}")
+async def test(agent_id: str, request: Request):
 
-    if socket is None or socket.closed:
-        logger.warning("ZeroMQ socket unavailable")
-        return {"result": "error"}
-
-    agent_id = str(uuid7())
+    socket = getattr(request.app.state, SOCKET_PRODUCER)
 
     await socket.send_multipart([
-        f"agent/{agent_id}/".encode(),
+        agent_id.encode(),
         msgpack.packb({
             "type": "chunk",
-            "content": b"hello"
+            "content": "Hello from FastAPI!"
         }, use_bin_type=True)
     ])
 
@@ -107,7 +104,6 @@ async def test(request: Request):
         "result": "hello",
         "agent_id": agent_id
     }
-
 
 # """
 # https://docs.langchain.com/oss/python/langchain/agents

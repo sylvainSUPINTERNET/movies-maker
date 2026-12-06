@@ -13,5 +13,6 @@ dependencies = [
     "pyzmq>=27.3.0",
     "rich>=15.0.0",
     "textual>=8.2.8",
+    "tornado>=6.1",
     "typer>=0.29.3",
 ]

@@ -199,3 +199,18 @@ ConfirmDelete {
 #confirm-actions Button {
     margin-left: 1;
 }
+
+.copy-agent {
+    min-width: 9;
+    width: 9;
+    height: 1;
+    border: none;
+    margin-right: 1;
+    background: #21262d;
+    color: #58a6ff;
+}
+
+.copy-agent:hover {
+    background: #30363d;
+    color: #ffffff;
+}
