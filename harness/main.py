@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 load_dotenv()
 
 SOCKET_PRODUCER = "zmq_socket_producer"
-SOCKET_CONSUMER = "zmq_socket_consumer"
+# SOCKET_CONSUMER = "zmq_socket_consumer"
 
 is_valid_model_selected(
     os.getenv("LLM_PROVIDER"),
@@ -26,17 +26,18 @@ is_valid_model_selected(
 
 
 async def zmq_listener(socket_producer, socket_consumer):
-    while True:
-        thread_id, payload = await socket_consumer.recv_multipart()
+    # while True:
+    #     thread_id, payload = await socket_consumer.recv_multipart()
 
-        event = msgpack.unpackb(payload, raw=False)
+    #     event = msgpack.unpackb(payload, raw=False)
 
-        match event["type"]:
-            case "chunk":
-                logger.debug("Received chunk: %s", event["content"])
+    #     match event["type"]:
+    #         case "chunk":
+    #             logger.debug("Received chunk: %s", event["content"])
 
-            case _:
-                logger.warning("Unknown event type: %s", event["type"])
+    #         case _:
+    #             logger.warning("Unknown event type: %s", event["type"])
+    pass
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -44,7 +45,7 @@ async def lifespan(app: FastAPI):
 
     host = os.getenv("TCP_ZMQ_HOST", "127.0.0.1")
     producer_port = os.getenv("TCP_ZMQ_PORT_PRODUCER", "5555")
-    consumer_port = os.getenv("TCP_ZMQ_PORT_CONSUMER", "5556")
+    #consumer_port = os.getenv("TCP_ZMQ_PORT_CONSUMER", "5556")
 
     # Outgoing messages (to TUI)
     socket_producer = context.socket(zmq.PUSH)
@@ -52,10 +53,11 @@ async def lifespan(app: FastAPI):
 
     # Incoming messages (from agents)
     socket_consumer = context.socket(zmq.PULL)
-    socket_consumer.connect(f"tcp://{host}:{consumer_port}")
+    # don't consume message here, "round-robin" with PULL/PUSH will distribute messages among consumers .. so 1/2 message goes to TUI bug
+    # socket_consumer.connect(f"tcp://{host}:{consumer_port}")
 
     setattr(app.state, SOCKET_PRODUCER, socket_producer)
-    setattr(app.state, SOCKET_CONSUMER, socket_consumer)
+    # setattr(app.state, SOCKET_CONSUMER, socket_consumer)
 
     task = asyncio.create_task(
         zmq_listener(socket_producer, socket_consumer)
@@ -63,7 +65,7 @@ async def lifespan(app: FastAPI):
 
     logger.info("ZeroMQ listener started")
     logger.info("Producer listening on %s:%s", host, producer_port)
-    logger.info("Consumer listening on %s:%s", host, consumer_port)
+    # logger.info("Consumer listening on %s:%s", host, consumer_port)
     logger.debug("Event loop ID: %s", id(asyncio.get_running_loop()))
 
     try:
@@ -78,7 +80,7 @@ async def lifespan(app: FastAPI):
                 await task
         finally:
             socket_producer.close(linger=0)
-            socket_consumer.close(linger=0)
+            # socket_consumer.close(linger=0)
             context.term()
 
         logger.info("ZeroMQ listener stopped")
